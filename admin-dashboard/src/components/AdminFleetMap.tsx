@@ -211,7 +211,7 @@ function straightenPath(pts: LatLng[], toleranceM: number): LatLng[] {
 // Real shuttle paths through the stops in the online database (updated Nov 24):
 //   R01 "วนภายในมหาลัย" campus loop: Building 19 -> 15 -> 14 -> 11 -> Exit Gate -> Entrance Gate
 //       -> Building 2 -> 3 -> 4 -> 5 -> 8 -> 9 -> 12/1 -> Building 15 Opposite -> 17 -> Building 19
-//   R02 "สถานีรถไฟ-มหาลัย": In Front of University -> Train Station
+//   R02 "สถานีรถไฟ-มหาลัย": Exit Gate → In Front of University → Train Station
 // Each line follows the roads from stop to stop (OpenStreetMap road data); every stop is
 // within about 13 m of its line. If the backend changes the stops, these lines must be redrawn.
 const ROUTE_GEOMETRY: Record<string, LatLng[]> = {
@@ -365,9 +365,11 @@ const ROUTE_GEOMETRY: Record<string, LatLng[]> = {
     [13.968759, 100.583918],
   ],
   R02: [
-    [13.965899, 100.588186],
+    [13.965681, 100.587301],
+    [13.965787, 100.587276],
+    [13.96589, 100.58725],
     [13.96607, 100.588142],
-    [13.966104, 100.58828],
+    [13.965902, 100.588197],
     [13.965134, 100.588536],
     [13.964935, 100.588601],
     [13.964428, 100.588718],
